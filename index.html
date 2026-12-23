@@ -73,7 +73,8 @@
     <button id="copy" type="button">Link kopieren</button>
     <a id="test" class="btn" href="#" target="_blank" rel="noopener" style="background:#495057">Vorschau öffnen</a>
   </div>
-  <p class="mut"><b>So geht es weiter:</b> Kontrolliere die Angaben mit „Vorschau öffnen“, kopiere den Link und schicke ihn an die Person, die den Anhänger herstellt.</p>
+  <p class="mut"><b>So geht es weiter:</b> Kontrolliere die Angaben mit „Vorschau öffnen“, kopiere den Link und schicke ihn per <b>WhatsApp an +49 159 08100321</b>.</p>
+  <p><a id="wa" class="btn" href="#" target="_blank" rel="noopener" style="background:#2b8a3e">Per WhatsApp senden</a></p>
 </section>
 
 </main>
@@ -126,6 +127,7 @@
     var url=base+'#d='+enc(o);
     $('url').textContent=url;
     $('test').setAttribute('href',url);
+    $('wa').setAttribute('href','https://wa.me/4915908100321?text='+encodeURIComponent('Notfallkarte für den Anhänger: '+url));
     var bytes=url.replace(/^https:\/\//,'').length+1;
     var w=$('warn');
     if(bytes>480){w.textContent='Die Angaben sind zu lang für den Anhänger – bitte Texte etwas kürzen.';w.classList.remove('hidden');}

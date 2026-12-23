@@ -49,7 +49,7 @@
 <!-- ERSTELLEN: ohne Daten im Link -->
 <section id="gen" class="hidden">
   <h1>Notfallkarte erstellen</h1>
-  <p class="mut">Alle Angaben landen nur im Link, den du auf den NFC-Chip schreibst. Die Seite speichert nichts und sendet nichts ab. Jeder, der den Chip scannt, kann die Angaben lesen – trage also nur das Nötigste ein.</p>
+  <p class="mut">Hier legst du die Notfalldaten für den Anhänger deines Kindes fest. Diese Seite speichert nichts und sendet nichts ab. Alle Angaben stehen nur in dem Link, der unten entsteht. Wer den Anhänger scannt, kann sie lesen – trage deshalb nur das Nötigste ein.</p>
   <div class="card">
     <label for="n">Vorname des Kindes (optional)</label>
     <input id="n" autocomplete="off">
@@ -67,14 +67,13 @@
     <textarea id="x" placeholder="z. B. Musterstr. 1, Dortmund"></textarea>
   </div>
   <div class="card">
-    <h2>Dein Link für den Chip</h2>
+    <h2>Dein persönlicher Link</h2>
     <div id="url" class="out"></div>
-    <p id="size" class="mut"></p>
     <p id="warn" class="bad hidden"></p>
     <button id="copy" type="button">Link kopieren</button>
     <a id="test" class="btn" href="#" target="_blank" rel="noopener" style="background:#495057">Vorschau öffnen</a>
   </div>
-  <p class="mut">Link kopieren → App „NFC Tools“ → Schreiben → Datensatz hinzufügen → URL/Link → einfügen → auf den Chip schreiben.</p>
+  <p class="mut"><b>So geht es weiter:</b> Kontrolliere die Angaben mit „Vorschau öffnen“, kopiere den Link und schicke ihn an die Person, die den Anhänger herstellt.</p>
 </section>
 
 </main>
@@ -128,11 +127,8 @@
     $('url').textContent=url;
     $('test').setAttribute('href',url);
     var bytes=url.replace(/^https:\/\//,'').length+1;
-    var fit=bytes<=130?'NTAG213 (144 Byte), NTAG215 oder NTAG216':bytes<=480?'NTAG215 (504 Byte) oder NTAG216':bytes<=850?'nur NTAG216 (888 Byte)':'passt auf keinen gängigen Chip';
-    $('size').textContent='Länge auf dem Chip: ca. '+bytes+' Byte → passt auf '+fit+'.';
     var w=$('warn');
-    if(location.protocol!=='https:'){w.textContent='Hinweis: Diese Seite ist noch nicht online (https). Der Link funktioniert erst, wenn die Datei gehostet ist.';w.classList.remove('hidden');}
-    else if(bytes>850){w.textContent='Zu lang – bitte Texte kürzen.';w.classList.remove('hidden');}
+    if(bytes>480){w.textContent='Die Angaben sind zu lang für den Anhänger – bitte Texte etwas kürzen.';w.classList.remove('hidden');}
     else w.classList.add('hidden');
   }
   ids.forEach(function(i){$(i).addEventListener('input',build)});
